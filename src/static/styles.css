@@ -1,3 +1,10 @@
+:root {
+  --school-primary: #800020;
+  --school-hover: #a52a42;
+  --school-tint: #fff0f3;
+  --school-border: #e8bec8;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -16,16 +23,78 @@ body {
 }
 
 header {
+  position: relative;
   text-align: center;
-  padding: 20px 0;
+  padding: 20px 76px;
   margin-bottom: 30px;
-  background-color: #1a237e;
+  background-color: var(--school-primary);
   color: white;
   border-radius: 5px;
 }
 
 header h1 {
   margin-bottom: 10px;
+}
+
+#staff-profile {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+}
+
+#staff-profile summary {
+  display: flex;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  list-style: none;
+}
+
+#staff-profile summary::-webkit-details-marker {
+  display: none;
+}
+
+#staff-profile summary:hover,
+#staff-profile[open] summary {
+  background-color: var(--school-hover);
+}
+
+#staff-profile summary:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+.staff-profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(300px, calc(100vw - 72px));
+  text-align: left;
+  color: #333;
+  border: 1px solid var(--school-border);
+  overflow-wrap: anywhere;
+}
+
+.staff-profile-menu h3 {
+  margin-bottom: 10px;
+}
+
+.staff-profile-menu p {
+  margin-bottom: 12px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.staff-profile-menu dt {
+  margin-top: 8px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 70px 16px 20px;
+  }
 }
 
 main {
@@ -54,7 +123,7 @@ section h3 {
   margin-bottom: 20px;
   padding-bottom: 10px;
   border-bottom: 1px solid #ddd;
-  color: #1a237e;
+  color: var(--school-primary);
 }
 
 .activity-card {
@@ -67,7 +136,7 @@ section h3 {
 
 .activity-card h4 {
   margin-bottom: 10px;
-  color: #0066cc;
+  color: var(--school-primary);
 }
 
 .activity-card p {
@@ -82,7 +151,7 @@ section h3 {
 
 .participants-section h5 {
   margin-bottom: 8px;
-  color: #1a237e;
+  color: var(--school-primary);
   font-size: 0.95rem;
 }
 
@@ -100,8 +169,8 @@ section h3 {
   justify-content: space-between;
   gap: 8px;
   padding: 6px 10px;
-  background: #eef3ff;
-  border: 1px solid #d8e2ff;
+  background: var(--school-tint);
+  border: 1px solid var(--school-border);
   border-radius: 999px;
   font-size: 0.92rem;
   color: #334155;
@@ -149,7 +218,7 @@ section h3 {
 }
 
 button {
-  background-color: #1a237e;
+  background-color: var(--school-primary);
   color: white;
   border: none;
   padding: 10px 15px;
@@ -160,7 +229,7 @@ button {
 }
 
 button:hover {
-  background-color: #3949ab;
+  background-color: var(--school-hover);
 }
 
 .message {
@@ -182,9 +251,9 @@ button:hover {
 }
 
 .info {
-  background-color: #d1ecf1;
-  color: #0c5460;
-  border: 1px solid #bee5eb;
+  background-color: var(--school-tint);
+  color: var(--school-primary);
+  border: 1px solid var(--school-border);
 }
 
 .hidden {
