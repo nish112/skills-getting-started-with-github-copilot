@@ -3,6 +3,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const activitySelect = document.getElementById("activity");
   const signupForm = document.getElementById("signup-form");
   const messageDiv = document.getElementById("message");
+  const staffProfile = document.getElementById("staff-profile");
+  let profileOpenedByHover = false;
+
+  staffProfile.addEventListener("mouseenter", () => {
+    if (window.matchMedia("(hover: hover)").matches && !staffProfile.open) {
+      staffProfile.open = true;
+      profileOpenedByHover = true;
+    }
+  });
+  staffProfile.querySelector("summary").addEventListener("click", (event) => {
+    if (staffProfile.open && profileOpenedByHover) {
+      event.preventDefault();
+    }
+    profileOpenedByHover = false;
+  });
+  staffProfile.addEventListener("mouseleave", () => {
+    if (!staffProfile.contains(document.activeElement)) {
+      staffProfile.open = false;
+    }
+  });
+  staffProfile.addEventListener("focusout", (event) => {
+    if (!staffProfile.contains(event.relatedTarget)) {
+      staffProfile.open = false;
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!staffProfile.contains(event.target)) {
+      staffProfile.open = false;
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && staffProfile.open) {
+      staffProfile.open = false;
+    }
+  });
 
   // Function to fetch activities from API
   async function fetchActivities() {
